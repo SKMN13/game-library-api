@@ -2,7 +2,6 @@ import mongoose from "mongoose";
 import app from "./app";
 import { connectDB } from "./config/db";
 import { validateEnv } from "./config/env";
-console.log("Node.js version:", process.version);
 const PORT = Number(process.env.PORT) || 5000;
 
 let server: ReturnType<typeof app.listen> | undefined;
