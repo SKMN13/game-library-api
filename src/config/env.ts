@@ -8,7 +8,7 @@ const requiredEnvVariables = [
 export const validateEnv = () => {
   for (const variable of requiredEnvVariables) {
     if (!process.env[variable]?.trim()) {
-      throw new Error(`${variable} is missing in environment variables`);
+      throw new Error(`${variable} is missing in environmental variables`);
     }
   }
 

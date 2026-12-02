@@ -414,7 +414,9 @@ describe("deleteUsers Controller", () => {
       .spyOn(mongoose, "startSession")
       .mockResolvedValue(fakeSession as never);
 
-    jest.spyOn(User, "findOne").mockResolvedValue(null);
+    jest.spyOn(User, "exists").mockReturnValue({
+      session: jest.fn().mockResolvedValue(null),
+    } as never);
 
     const req = {
       params: { id: new mongoose.Types.ObjectId().toString() },
@@ -466,7 +468,9 @@ describe("deleteUsers Controller", () => {
       .spyOn(mongoose, "startSession")
       .mockResolvedValue(fakeSession as never);
 
-    jest.spyOn(User, "findOne").mockResolvedValue(null);
+    jest.spyOn(User, "exists").mockReturnValue({
+      session: jest.fn().mockResolvedValue(null),
+    } as never);
 
     const consoleSpy = jest
       .spyOn(console, "error")
@@ -508,7 +512,9 @@ describe("deleteUsers Controller", () => {
       .spyOn(mongoose, "startSession")
       .mockResolvedValue(fakeSession as never);
 
-    jest.spyOn(User, "findOne").mockResolvedValue(null);
+    jest.spyOn(User, "exists").mockReturnValue({
+      session: jest.fn().mockResolvedValue(null),
+    } as never);
 
     const consoleSpy = jest
       .spyOn(console, "error")

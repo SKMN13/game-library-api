@@ -883,7 +883,9 @@ describe("POST /users/refresh", () => {
     expect(user?.refreshToken).not.toBe(oldRefreshToken);
     expect(user?.refreshTokenExpiresAt).toBeInstanceOf(Date);
     expect(user!.refreshTokenExpiresAt!.getTime()).toBeGreaterThan(Date.now());
-    expect(user!.refreshTokenExpiresAt!.getTime()).toBeGreaterThan(oldExpiry!.getTime());
+    expect(user!.refreshTokenExpiresAt!.getTime()).toBeGreaterThan(
+      oldExpiry!.getTime(),
+    );
   });
   it("should reject old refresh token reuse", async () => {
     const loginResponse = await request(app).post("/users/login").send({
@@ -2770,9 +2772,16 @@ describe("POST /users/verify-email", () => {
 
     expect(beforeResponse.status).toBe(200);
     expect(beforeResponse.body.message).toBe("Email verified successfully");
+    const updatedUser = await User.findById(userId).select("+tokenVersion");
+
+    const newUserToken = generateToken(
+      updatedUser!.id,
+      updatedUser!.role,
+      updatedUser!.tokenVersion,
+    );
     const response = await request(app)
       .post("/users/verify-email")
-      .set("Authorization", `Bearer ${userToken}`)
+      .set("Authorization", `Bearer ${newUserToken}`)
       .send({ token: rawVerificationToken });
 
     expect(response.status).toBe(401);

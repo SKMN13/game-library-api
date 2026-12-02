@@ -38,6 +38,12 @@ export const authMiddleware = async (
     }
 
     const user = await User.findById(decoded.userId).select("+tokenVersion");
+    console.log({
+      decodedUserId: decoded.userId,
+      userFound: !!user,
+      decodedTokenVersion: decoded.tokenVersion,
+      dbTokenVersion: user?.tokenVersion,
+    });
     if (!user) {
       throw new AppError("Invalid token", 401);
     }
