@@ -69,13 +69,16 @@ export const loginUser = async (
       throw new AppError("Invalid user data", 400, result.error.issues);
     }
     const { email, password } = result.data;
+
     const user = await User.findOne({ email }).select(
       "+password +tokenVersion",
     );
+    console.log("User found:", !!user);
     if (!user) {
       throw new AppError("Invalid email or password", 401);
     }
     const isMatch = await comparePassword(password, user.password);
+    console.log("Password matched:", isMatch);
     if (!isMatch) {
       throw new AppError("Invalid email or password", 401);
     }
