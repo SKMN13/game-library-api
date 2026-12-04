@@ -104,7 +104,7 @@ export const loginUser = async (
     res.cookie("refreshToken", refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
+      sameSite: "none",
       path: "/",
       maxAge: REFRESH_TOKEN_MAX_AGE,
     });
@@ -193,7 +193,7 @@ export const refreshAccessToken = async (
     res.cookie("refreshToken", newRefreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
+      sameSite: "none",
       path: "/",
       maxAge: REFRESH_TOKEN_MAX_AGE,
     });
@@ -224,7 +224,7 @@ export const logoutUser = async (
     res.clearCookie("refreshToken", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
+      sameSite: "none",
       path: "/",
     });
     successResponse(res, 200, null, "User Logout Successfully");
@@ -334,7 +334,7 @@ export const changePassword = async (
     res.clearCookie("refreshToken", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
+      sameSite: "none",
       path: "/",
     });
     return successResponse(
@@ -478,7 +478,7 @@ export const resetPassword = async (
     res.clearCookie("refreshToken", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
+      sameSite: "none",
       path: "/",
     });
 
@@ -590,7 +590,7 @@ export const deleteMyAccount = async (
     res.clearCookie("refreshToken", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
+      sameSite: "none",
       path: "/",
     });
     return successResponse(res, 200, null, "user data delete successfully");
@@ -783,7 +783,7 @@ export const verifyEmailUpdate = async (
     res.clearCookie("refreshToken", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
+      sameSite: "none",
       path: "/",
     });
     return successResponse(
