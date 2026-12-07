@@ -154,6 +154,7 @@ export const getGames = async (
     next(error);
   }
 };
+
 export const findGame = async (
   req: Request,
   res: Response,
