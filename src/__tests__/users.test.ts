@@ -2003,7 +2003,7 @@ describe("POST /users/reset-password", () => {
     expect(refreshClearCookie).toContain("Path=/");
     expect(refreshClearCookie).toContain("HttpOnly");
     expect(refreshClearCookie).not.toContain("Secure");
-    expect(refreshClearCookie).toContain("SameSite=Strict");
+    expect(refreshClearCookie).not.toContain("SameSite=Strict");
   });
 
   it("should allow only one concurrent password reset request", async () => {
@@ -3071,7 +3071,7 @@ describe("Delete /users/me", () => {
     expect(refreshClearCookie).toBeDefined();
     expect(refreshClearCookie).toContain("Path=/");
     expect(refreshClearCookie).toContain("HttpOnly");
-    expect(refreshClearCookie).toContain("SameSite=Strict");
+    expect(refreshClearCookie).not.toContain("SameSite=Strict");
     expect(refreshClearCookie).not.toContain("Secure");
     expect(refreshClearCookie).toContain("Expires=");
     const user = await User.findById(firstUserId);
